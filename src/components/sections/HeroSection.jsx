@@ -1,8 +1,5 @@
 import React from 'react';
 import { siFivem } from 'simple-icons';
-import { LayoutDashboard, UserPlus } from 'lucide-react';
-import { getReferral } from '../../utils/referral';
-import LightButton from '../ui/LightButton';
 import PortalButton from '../ui/PortalButton';
 
 const HeroSection = () => {
@@ -10,12 +7,8 @@ const HeroSection = () => {
 		e.preventDefault();
 		
 		// Handle portal navigation with referral
-		const username = getReferral();
-		const baseUrl = 'https://portal.opadrinhoroleplay.pt';
-		window.location.href = username ? `${baseUrl}?ref=${encodeURIComponent(username)}` : baseUrl;
+		window.location.href = 'https://portal.opadrinhoroleplay.pt';
 	};
-
-	const username = getReferral();
 
 	return (
 		<section className="relative h-[80vh] w-full overflow-hidden">
@@ -25,24 +18,6 @@ const HeroSection = () => {
 				className="w-full h-full object-cover"
 			/>
 			<div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-black/40" />
-			
-			{/* Referral Banner */}
-			{username && (
-				<div className="absolute top-0 inset-x-0 z-20">
-					<div className="bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-amber-500/10 border-b border-amber-500/20 backdrop-blur-sm py-2.5 transition-all duration-300">
-						<div className="container mx-auto px-4">
-							<div className="flex items-center justify-center gap-2 text-white">
-								<UserPlus className="w-4 h-4 text-amber-400 transition-colors duration-300" />
-								<p className="text-sm text-slate-200 transition-colors duration-300">
-									Foste convidado por{' '}
-									<span className="font-medium text-amber-400 transition-colors duration-300">{username}</span>
-									{' '}para te juntares à nossa comunidade
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			)}
 
 			<div className="absolute inset-0 flex flex-col justify-center items-center text-white text-center px-4">
 				<div className="text-center space-y-12">

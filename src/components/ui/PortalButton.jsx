@@ -1,15 +1,11 @@
 import React from 'react';
 import { LayoutDashboard } from 'lucide-react';
-import { getReferral } from '../../utils/referral';
 import LightButton from './LightButton';
 
 const PortalButton = ({ className }) => {
 	const handlePortalClick = e => {
 		e.preventDefault();
-		
-		const username = getReferral();
-		const baseUrl = 'https://portal.opadrinhoroleplay.pt';
-		window.location.href = username ? `${baseUrl}/${encodeURIComponent(username)}` : baseUrl;
+		window.location.href = 'https://portal.opadrinhoroleplay.pt';
 	};
 
 	return (
