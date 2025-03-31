@@ -8,11 +8,33 @@ const RegrasDoServidor = () => (
             <h1 className="text-3xl sm:text-4xl font-bold mb-6 sm:mb-8 bg-gradient-to-br from-amber-400 to-amber-600 bg-clip-text text-transparent">Regras do Servidor</h1>
             
             <div className="flex flex-col gap-8">
-                <p className="text-slate-300 text-lg">Antes de começares a tua jornada, descobre as regras essenciais que mantêm o nosso servidor único e autêntico.</p>
+                <p className="text-slate-300 text-lg">Antes de começares a tua jornada, descobre as regras essenciais que mantêm o nosso servidor único e autêntico. Lembra-te que terás de passar por dois quizzes obrigatórios ao entrares no servidor pela primeira vez: um sobre as diretrizes e outro sobre as regras. Podes praticar estes quizzes aqui no website antes de entrares no servidor.</p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">1. Respeito ao Roleplay</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">1. Requisitos de Entrada</h2>
+                        <ul className="flex flex-col gap-3 text-slate-300">
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Ter mais de 18 anos de idade</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Possuir um bom microfone para comunicação clara</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Manter uma conexão estável com ping abaixo de 150ms</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Passar nos quizzes obrigatórios de diretrizes e regras</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
+                        <h2 className="text-2xl font-semibold text-amber-500">2. Respeito ao Roleplay</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
@@ -34,7 +56,7 @@ const RegrasDoServidor = () => (
                     </div>
 
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">2. Conduta da Máfia</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">3. Conduta da Máfia</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
@@ -56,7 +78,7 @@ const RegrasDoServidor = () => (
                     </div>
 
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">3. Comportamento Geral</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">4. Comportamento Geral</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
@@ -78,7 +100,7 @@ const RegrasDoServidor = () => (
                     </div>
 
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">4. Consequências</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">5. Consequências</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>

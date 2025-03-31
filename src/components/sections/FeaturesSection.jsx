@@ -42,7 +42,7 @@ const FeaturesSection = () => {
 			<div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+CiAgPHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0zMCAzMEw2MCAwdjYwTDMwIDMweiIgZmlsbD0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjAyKSIvPgo8L3N2Zz4=')] opacity-50" />
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
 				<ScrollReveal>
-					<SectionHeading title="Características Planeadas" id="caracteristicas" />
+					<SectionHeading title="Características do Servidor" id="caracteristicas" />
 				</ScrollReveal>
 				<div className="space-y-6 sm:space-y-8">
 					{features.map((feature, i) => (

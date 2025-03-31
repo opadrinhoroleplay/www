@@ -8,7 +8,12 @@ const CriarPersonagens = () => (
             <h1 className="text-3xl sm:text-4xl font-bold mb-6 sm:mb-8 bg-gradient-to-br from-amber-400 to-amber-600 bg-clip-text text-transparent">Criar Personagens</h1>
             
             <div className="flex flex-col gap-8">
-                <p className="text-slate-300 text-lg">Vem descobrir como dar vida à personagem dos teus sonhos e criar uma história que ficará gravada na memória de todos.</p>
+                <div className="p-6 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                    <h2 className="text-xl font-semibold text-amber-400 mb-3">Aviso Importante</h2>
+                    <p className="text-slate-300">Nesta primeira versão, as personagens serão criadas através do jogo, sem definir uma história de fundo. Na próxima versão, as personagens serão criadas pelo portal e será obrigatório criar uma história de fundo.</p>
+                </div>
+
+                <p className="text-slate-300 text-lg">Descobre como dar vida à tua personagem e criar uma história que ficará gravada na memória de todos.</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
@@ -16,91 +21,91 @@ const CriarPersonagens = () => (
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Escolhe uma origem que te transporte aos anos 40/50</span>
+                                <span>Desenvolve uma história de fundo realista para a tua personagem</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Desenvolve laços familiares que enriqueçam a tua história</span>
+                                <span>Cria laços familiares que enriqueçam a tua narrativa</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Cria motivações profundas para a tua entrada no submundo</span>
+                                <span>Define motivações claras para as ações da tua personagem</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Constrói uma história de imigração marcante (se aplicável)</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">2. Aparência e Estilo</h2>
-                        <ul className="flex flex-col gap-3 text-slate-300">
-                            <li className="flex items-start gap-2">
-                                <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Veste-te com o requinte da época dourada da máfia</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Define características físicas que te tornem memorável</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Adapta o teu estilo à tua posição na família</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Presta atenção aos pequenos detalhes do teu visual</span>
+                                <span>Considera o passado e como ele influencia o presente</span>
                             </li>
                         </ul>
                     </div>
 
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">3. Personalidade</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">2. Personalidade</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Cultiva traços de caráter que te destaquem</span>
+                                <span>Desenvolve traços de caráter consistentes</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Desenvolve maneirismos que te tornem único</span>
+                                <span>Cria maneirismos ou hábitos que tornem a tua personagem memorável</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Estabelece os teus próprios códigos de honra</span>
+                                <span>Estabelece os valores e princípios da tua personagem</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Cria relações significativas no mundo do crime</span>
+                                <span>Considera as forças e fraquezas que definem a tua personagem</span>
                             </li>
                         </ul>
                     </div>
 
                     <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
-                        <h2 className="text-2xl font-semibold text-amber-500">4. Habilidades e Especialidades</h2>
+                        <h2 className="text-2xl font-semibold text-amber-500">3. Interação com o Mundo</h2>
                         <ul className="flex flex-col gap-3 text-slate-300">
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Desenvolve talentos que façam sentido para a época</span>
+                                <span>Reflete sobre como a tua personagem vê o mundo à sua volta</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Escolhe uma especialidade que te defina na organização</span>
+                                <span>Decide como ela reage a diferentes situações e pessoas</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Aprende os segredos do submundo criminal</span>
+                                <span>Estabelece objetivos a curto e longo prazo</span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-amber-500/80 mt-1">•</span>
-                                <span>Mantém as tuas capacidades realistas e equilibradas</span>
+                                <span>Considera as relações que queres desenvolver dentro do servidor</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className="flex flex-col gap-4 p-6 bg-white/5 rounded-lg border border-white/10">
+                        <h2 className="text-2xl font-semibold text-amber-500">4. Evolução da Personagem</h2>
+                        <ul className="flex flex-col gap-3 text-slate-300">
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Permite que a tua personagem cresça e mude com as experiências</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Adapta-te às circunstâncias e eventos do servidor</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Desenvolve arcos narrativos pessoais ao longo do tempo</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-amber-500/80 mt-1">•</span>
+                                <span>Mantém a consistência enquanto permites o crescimento</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <p className="text-slate-400 italic mt-4">A tua personagem é mais do que um nome - é uma história viva que ajuda a construir o nosso mundo.</p>
+                <p className="text-slate-400 italic mt-4">Lembra-te que o roleplay é uma experiência colaborativa – a tua personagem existe num mundo partilhado com outros jogadores.</p>
             </div>
         </div>
     </>

@@ -7,47 +7,47 @@ const FAQSection = () => {
 	const faqs = [
 		{
 			question: "Como posso começar a jogar convosco?",
-			answer: "É simples! Tenta aceder ao nosso portal. Ao fazê-lo, terás de iniciar sessão através do Discord, onde te juntarás ao nosso servidor e serás automaticamente conectado ao portal. A partir daí, podes criar quantos personagens e histórias quiseres para cada um. Apenas uma história será aprovada por personagem, mas quanto mais personagens e histórias precisarem de aprovação, mais lento será o processo. Consulta a pergunta \"O que acontece depois da minha história ser aprovada?\" para mais detalhes."
+			answer: "É simples! Para jogar, precisas de cumprir alguns requisitos básicos: ter mais de 18 anos, um bom microfone para comunicação clara, e uma conexão estável com ping abaixo de 150ms (o servidor é hospedado em Portugal). Ao entrares no servidor pela primeira vez, terás obrigatoriamente de completar dois quizzes: um sobre as nossas diretrizes e outro sobre as regras. Estes quizzes fazem parte do processo de registo inicial e são essenciais para começares a jogar. Podes também praticar estes quizzes aqui no website antes de entrares no servidor."
 		},
 		{
 			question: "Que tipo de personagem posso criar?",
-			answer: "Tens à tua disposição uma grande variedade de possibilidades, desde empresário a funcionário público. O importante é que cries uma história convincente que se encaixe no nosso universo de roleplay. Lembra-te que podes ter várias personagens, cada uma com a sua própria história única, como mencionado na pergunta \"Posso ter mais do que uma personagem?\"."
+			answer: "No servidor VRP, terás a oportunidade de criar a tua personagem diretamente no jogo. Podes escolher entre várias opções de aparência e depois desenvolver a tua história através do roleplay. Lembra-te que o mais importante é criar uma personagem com profundidade e que se encaixe no ambiente do servidor."
 		},
 		{
-			question: "Como funciona o processo de whitelist?",
-			answer: "No nosso portal, vais criar a história da tua personagem. A nossa equipa vai analisá-la e, se necessário, dar-te sugestões para que encaixe perfeitamente no servidor. Podes acelerar este processo adquirindo boosts de prioridade, como explicado na pergunta \"O servidor é pago?\"."
+			question: "Preciso passar por algum processo de aprovação?",
+			answer: "Sim! Quando entrares no servidor pela primeira vez, terás de completar obrigatoriamente dois quizzes como parte do registo inicial: um sobre as nossas diretrizes e outro sobre as regras. Estes quizzes são feitos diretamente no servidor durante o teu primeiro acesso. Para te preparares, podes praticar estes mesmos quizzes aqui no website antes de tentares entrar no servidor. Este processo garante que todos os jogadores compreendem as nossas normas antes de começarem a sua experiência de roleplay."
 		},
 		{
 			question: "Posso ter mais do que uma personagem?",
-			answer: "Claro que sim! Podes ter várias personagens, mas cada uma precisa de ter a sua própria história única e não podem interagir entre si. Lembra-te que cada personagem precisa passar pelo processo de whitelist descrito na pergunta \"Como funciona o processo de whitelist?\"."
+			answer: "Sim, o sistema VRP permite ter mais do que uma personagem. No entanto, existirão regras específicas sobre como estas personagens podem interagir entre si e quando podes alternar entre elas. Estas regras estão detalhadas no website e no jogo para garantir um ambiente de roleplay justo e imersivo."
 		},
 		{
 			question: "Há requisitos mínimos de atividade?",
-			answer: "Sim, a tua atividade no Discord está sempre a ser classificada pelo nosso bot. Quanto mais ativo fores, maior será o teu ranking de atividade. Um ranking mais alto significa mais boosts de ranking para gastar no portal a cada mês, que podem ser usados para impulsionar a prioridade de uma personagem, de uma história na fila, ou para aumentar a prioridade dos teus pedidos. Os boosts são reabastecidos mensalmente, mas também podem ser comprados no portal. No entanto, os boosts não utilizados não acumulam de um mês para o outro."
+			answer: "Valorizamos jogadores ativos que contribuem para a comunidade e o ambiente de roleplay. Embora não existam requisitos rígidos de atividade, personagens inativas por longos períodos podem ser afetadas de várias formas, incluindo a perda de propriedades ou posições em organizações para manter o realismo do mundo."
 		},
 		{
 			question: "O servidor é pago?",
-			answer: "Não, a entrada no servidor é totalmente gratuita! No entanto, antes da abertura ao público, podes adquirir boosts de prioridade para acelerar a aprovação da tua história de personagem, como mencionado na pergunta \"Como funciona o processo de whitelist?\". Estes boosts colocam a tua história numa posição superior na fila de análise, que é realizada por múltiplas pessoas para garantir a melhor adequação ao servidor. Poderás acompanhar o estado da tua história num quadro público que mostra a fila, os níveis de boost, os nomes das personagens e os usernames do Discord associados. Além disso, temos uma loja onde poderás adquirir dinheiro virtual e outras opções de doação para apoiar o desenvolvimento."
+			answer: "Não, a entrada no servidor é totalmente gratuita! Manteremos uma loja opcional onde poderás adquirir alguns itens cosméticos ou apoiar o desenvolvimento do servidor, mas isso nunca afetará o equilíbrio do jogo ou criará vantagens injustas."
 		},
 		{
 			question: "De que PC preciso para jogar?",
-			answer: "Para teres a melhor experiência, recomendamos um PC com pelo menos 8GB de RAM, processador i5 ou equivalente, e uma placa gráfica dedicada como uma NVIDIA GTX 1030. Como não usamos assets pesados no nosso servidor, estes requisitos são suficientes para uma ótima jogabilidade."
+			answer: "Para teres a melhor experiência, recomendamos um PC com pelo menos 8GB de RAM, processador i5 ou equivalente, e uma placa gráfica dedicada como uma NVIDIA GTX 1030. O FiveM com VRP não é extremamente exigente, mas um PC razoável garantirá uma experiência mais fluida."
 		},
 		{
 			question: "Posso fazer streams do servidor?",
-			answer: "Claro que podes! Até incentivamos que o faças. Pedimos apenas que sigas as nossas diretrizes de roleplay durante as transmissões."
+			answer: "Claro que podes! Até incentivamos que o faças. Pedimos apenas que sigas as nossas diretrizes de roleplay durante as transmissões e que respeites a experiência dos outros jogadores."
 		},
 		{
-			question: "Como funciona a loja do servidor?",
-			answer: "Em breve, poderás adquirir dinheiro virtual através do nosso portal usando MBWay. O dinheiro será creditado na tua conta e poderás distribuí-lo entre as tuas personagens ou até mesmo transferir para os teus amigos. Lembra-te que todas as compras são finais e não reembolsáveis. Além disso, podes usar a loja para adquirir boosts de prioridade, como explicado na pergunta \"O servidor é pago?\"."
+			question: "Como funciona o sistema VRP?",
+			answer: "O VRP (vRP Framework) é um sistema popular para servidores de roleplay no FiveM. Ele fornece uma base sólida para funções como inventário, empregos, dinheiro, propriedades e mais. A nossa versão do VRP inclui adaptações personalizadas para melhorar a experiência e torná-la mais alinhada com a visão d'O Padrinho Roleplay, enquanto trabalhamos na nossa versão totalmente personalizada."
 		},
 		{
-			question: "Posso solicitar itens ou assets especiais?",
-			answer: "Sim! Podes fazer pedidos de assets únicos através do nosso portal. No entanto, lembra-te que, se aceites, estes itens terão de ser introduzidos através de roleplay adequado - não aparecerão magicamente no jogo. Podes usar os teus boosts de ranking para aumentar a prioridade destes pedidos, como mencionado na pergunta \"Há requisitos mínimos de atividade?\"."
+			question: "O que diferencia este servidor de outros servidores VRP?",
+			answer: "Embora estejamos a usar o VRP como base inicial, implementámos várias modificações exclusivas e estamos a criar um ambiente de roleplay de qualidade com foco na imersão e interações significativas. Além disso, esta versão VRP é apenas o primeiro passo - estamos a desenvolver em paralelo a nossa versão totalmente personalizada que trará uma experiência de roleplay única."
 		},
 		{
-			question: "O que acontece depois da minha história ser aprovada?",
-			answer: "Assim que um personagem e uma história forem aprovados, poderás entrar no servidor e criar a \"aparência\", traços faciais, etc. do teu personagem. A partir daí, estás pronto para começar a tua jornada no nosso mundo de roleplay! Não te esqueças de manter a tua atividade no Discord para ganhares boosts de ranking, como explicado na pergunta \"Há requisitos mínimos de atividade?\"."
+			question: "Quando estará disponível a versão totalmente personalizada do servidor?",
+			answer: "A versão totalmente personalizada do servidor está a ser desenvolvida em paralelo com a operação da versão VRP. Não temos uma data específica, mas partilharemos atualizações regulares sobre o progresso no nosso Discord. A versão VRP permitirá construir a comunidade enquanto aperfeiçoamos a experiência única que queremos oferecer."
 		}
 	];
 
