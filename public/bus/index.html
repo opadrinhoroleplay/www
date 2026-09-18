@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autocarros OPRP</title>
+<meta name="description" content="Transportes públicos de Los Santos e Blaine County — as garagens, as linhas e como conduzir na O Padrinho Roleplay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0a0a'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{
+  --ground:#0a0a0a; --surface:#171717; --panel:#1f1f22;
+  --amber-led:#fbbf24; --amber:#f59e0b; --amber-deep:#d97706;
+  --ink:#e2e8f0; --ink-soft:#cbd5e1; --ink-faint:#94a3b8;
+  --hairline: rgba(245,158,11,.16);
+  --dashound:#f59e0b; --lstransit:#38bdf8; --lsia:#34d399; --blaine:#f87171;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--font); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--amber-led)}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--amber-led); outline-offset:2px;}
+img{max-width:100%}
+.wrap{max-width:72rem; margin:0 auto; padding:0 16px;}
+.measure{max-width:68ch;}
+
+/* ===== nav ===== */
+header.top{
+  position:sticky; top:0; z-index:20; background:rgba(10,10,10,.92);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--hairline);
+}
+header.top nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0; gap:10px; flex-wrap:wrap;}
+header.top .brand{font-weight:700; letter-spacing:-0.02em; font-size:1.05rem; color:var(--ink); flex:none;}
+header.top .brand strong{color:var(--amber-led);}
+header.top ul{list-style:none; display:flex; gap:8px 18px; margin:0; padding:0; flex-wrap:wrap; flex:1 1 auto; justify-content:flex-end;}
+header.top ul a{color:var(--ink-soft); text-decoration:none; font-size:.92rem;}
+header.top ul a:hover{color:var(--amber-led);}
+@media (max-width:640px){
+  header.top ul{justify-content:flex-start; width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:2px;}
+  header.top ul a{white-space:nowrap;}
+}
+
+.rtype b{font-weight:600;}
+.rtype .rmodel{color:var(--ink-faint);}
+
+/* ===== hero / destination blind ===== */
+.blindband{background:#000; border-bottom:1px solid var(--hairline); padding:56px 0 44px;}
+.blind{
+  font-weight:800; text-transform:uppercase; letter-spacing:.02em;
+  background: radial-gradient(var(--amber-led) 52%, transparent 58%) 0 0/4px 4px;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 18px rgba(251,191,36,.28);
+  line-height:1.15; margin:0;
+}
+.blind.hero{font-size:clamp(1.7rem,5.6vw,3.3rem); letter-spacing:0;}
+.blind.sub{font-size:clamp(1rem,2.6vw,1.35rem); margin-top:14px; min-height:1.6em;}
+.blindband .intro{margin-top:28px; color:var(--ink-soft); font-size:1.02rem;}
+.blindband .intro p{margin:0 0 8px;}
+@media (max-width:640px){ .blind{background-size:3px 3px;} }
+
+/* ===== section rule ===== */
+section{padding:56px 0;}
+.ruled{border-left:4px solid var(--rule, var(--amber)); padding-left:20px;}
+h2{font-weight:700; letter-spacing:-0.02em; font-size:clamp(1.5rem,3.2vw,2.1rem); margin:0 0 18px;}
+h3{font-weight:700; letter-spacing:-0.02em; font-size:1.15rem; margin:0 0 8px;}
+p{margin:0 0 14px;}
+.lead{color:var(--ink-soft);}
+
+/* ===== como funciona ===== */
+.grid-2{display:grid; grid-template-columns:1fr; gap:28px;}
+@media(min-width:800px){ .grid-2{grid-template-columns:1fr 1fr;} }
+.point{margin-bottom:18px;}
+.point h3{color:var(--ink);}
+.point p{color:var(--ink-soft); margin:0;}
+
+/* ===== garage cards ===== */
+.garages{display:grid; grid-template-columns:1fr; gap:18px; margin-top:24px;}
+@media(min-width:640px){ .garages{grid-template-columns:1fr 1fr;} }
+.gcard{background:var(--panel); border:1px solid var(--hairline); border-radius:10px; padding:20px; border-top:4px solid var(--gc);}
+.gcard .roundels{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.roundel{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:34px; height:34px; padding:0 8px; border-radius:999px;
+  background:var(--gc); color:#0a0a0a; font-weight:700; font-size:.82rem;
+}
+.gcard h3{margin-bottom:4px;}
+.gcard .where{color:var(--ink-faint); font-size:.94rem; margin-bottom:10px;}
+.gcard .meta{color:var(--ink-soft); font-size:.9rem; margin:0;}
+
+/* ===== timetable board ===== */
+.board{margin-top:20px;}
+.board-group{margin-bottom:34px;}
+.board-group .gtitle{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.gtitle .dot{width:12px; height:12px; border-radius:50%; background:var(--gc); flex:none;}
+.gtitle span{font-weight:700; color:var(--ink);}
+.row{
+  display:flex; align-items:center; gap:14px; padding:12px 0;
+  border-bottom:1px solid var(--hairline);
+}
+.row:first-child{border-top:1px solid var(--hairline);}
+.row .rcode{
+  flex:none; min-width:42px; height:42px; border-radius:8px; background:var(--gc); color:#0a0a0a;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.88rem;
+}
+.row .rname{flex:1 1 auto; min-width:180px;}
+.row .rname strong{display:block; color:var(--ink); font-weight:600;}
+.row .rname span{display:block; color:var(--ink-faint); font-size:.88rem;}
+.row .rtype{flex:none; color:var(--ink-soft); font-size:.86rem; text-align:right; min-width:110px;}
+
+/* ===== map ===== */
+#map{height:460px; border-radius:10px; border:1px solid var(--hairline); background:var(--surface);}
+.map-note{color:var(--ink-faint); font-size:.88rem; margin-top:10px;}
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0;}
+.legend label{display:flex; align-items:center; gap:7px; font-size:.9rem; color:var(--ink-soft); cursor:pointer;}
+.legend .sw{width:12px; height:12px; border-radius:50%; display:inline-block;}
+
+/* ===== driver steps ===== */
+.steps{list-style:none; margin:0; padding:0; counter-reset:step;}
+.steps li{
+  counter-increment:step; position:relative; padding-left:44px; margin-bottom:18px;
+}
+.steps li::before{
+  content:counter(step); position:absolute; left:0; top:0;
+  width:30px; height:30px; border-radius:50%; background:var(--panel); border:1px solid var(--hairline);
+  color:var(--amber-led); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.9rem;
+}
+.steps li strong{display:block; color:var(--ink);}
+.steps li p{margin:2px 0 0; color:var(--ink-soft);}
+
+table.pay{width:100%; border-collapse:collapse; margin:18px 0; font-size:.92rem;}
+table.pay caption{text-align:left; color:var(--ink-faint); font-size:.85rem; margin-bottom:6px;}
+table.pay th, table.pay td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--hairline);}
+table.pay th{color:var(--ink-faint); font-weight:600; font-size:.82rem;}
+table.pay td{color:var(--ink-soft);}
+table.pay td.num{color:var(--amber-led); font-weight:600;}
+
+.defs{display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px;}
+@media(min-width:700px){ .defs{grid-template-columns:1fr 1fr;} }
+.defs .d h3{margin-bottom:4px;}
+.defs .d p{color:var(--ink-soft); margin:0;}
+
+/* ===== pull quotes ===== */
+.quotes{display:grid; grid-template-columns:1fr; gap:24px; margin-top:24px;}
+@media(min-width:760px){ .quotes{grid-template-columns:1fr 1fr;} }
+blockquote{margin:0; position:relative; padding-left:14px;}
+blockquote .q{font-size:2.6rem; color:var(--amber); line-height:1; font-weight:800; display:block; margin-bottom:-6px;}
+blockquote p{font-size:1.08rem; color:var(--ink); margin:0 0 8px;}
+blockquote cite{color:var(--ink-faint); font-size:.88rem; font-style:normal;}
+
+/* ===== status ===== */
+.status-list{list-style:none; margin:0; padding:0;}
+.status-list li{padding:10px 0; border-bottom:1px solid var(--hairline); color:var(--ink-soft);}
+.status-list li:first-child{border-top:1px solid var(--hairline);}
+.status-list li strong{color:var(--ink);}
+
+footer{border-top:1px solid var(--hairline); padding:28px 0; color:var(--ink-faint); font-size:.9rem;}
+
+.badge{
+  display:inline-block; font-size:.78rem; color:var(--ink-faint); border:1px solid var(--hairline);
+  border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:middle;
+}
+
+@media (prefers-reduced-motion: reduce){ .blind.sub{transition:none;} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <div class="brand"><strong>Autocarros</strong> OPRP</div>
+      <ul>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#garagens">Garagens</a></li>
+        <li><a href="#linhas">Linhas</a></li>
+        <li><a href="#motoristas">Motoristas</a></li>
+        <li><a href="#gestores">Gestores</a></li>
+        <li><a href="#camara">Câmara</a></li>
+        <li><a href="#estado">Estado</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="blindband">
+  <div class="wrap">
+    <p class="blind hero">Transportes Públicos<br>Los Santos – Blaine County</p>
+    <p class="blind sub" id="blind-rotator" aria-live="off">D1  Dashound – Sandy Shores</p>
+    <div class="intro measure">
+      <p>Quinze linhas, quatro garagens concessionadas pela Câmara, e uma frota que se desgasta a sério. É assim que se anda de autocarro na O Padrinho Roleplay.</p>
+      <p>Apanha um autocarro nas paragens ou candidata-te a motorista — o resto conta-se aqui em baixo.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="como-funciona">
+  <div class="ruled" style="--rule:var(--amber)">
+    <h2>Como funciona</h2>
+    <p class="lead measure">O sistema não é decoração: cada garagem é uma empresa a sério, com contas, motoristas e autocarros que envelhecem.</p>
+    <div class="grid-2">
+      <div class="point">
+        <h3>Garagens concessionadas</h3>
+        <p>A Câmara atribui cada garagem a uma LLC ao balcão. A empresa emprega motoristas, é dona da frota e recebe tarifas e subsídio por viagem. Sem concessão, é a própria Câmara que opera — paga do nada, não junta lucro.</p>
+      </div>
+      <div class="point">
+        <h3>Frota persistente</h3>
+        <p>Cada autocarro é uma unidade real: chapa, motor, carroçaria, combustível e quilómetros acumulados. Desgasta-se a conduzir e vai à oficina quando o motor ou a carroçaria descem demasiado. Nunca aparece um autocarro do nada.</p>
+      </div>
+      <div class="point">
+        <h3>Horário por hora de jogo</h3>
+        <p>Os intervalos entre partidas variam com a hora do dia — mais autocarros à hora de ponta, quase nenhum a meio da noite. Uma viagem urbana demora cerca de três horas de jogo, por isso os horários pensam em jogo, não em relógio real.</p>
+      </div>
+      <div class="point">
+        <h3>Turnos de jogador ou NPC</h3>
+        <p>Um jogador pode reclamar um turno e conduzir a viagem a sério. O que ninguém reclama vai para um motorista NPC, para o serviço nunca parar. E os passageiros têm sempre alguma coisa a dizer sobre a viagem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garagens">
+  <div class="ruled" style="--rule:var(--amber)">
+    <h2>As quatro garagens</h2>
+    <p class="lead measure">Cada uma com a sua zona, a sua frota e as suas linhas.</p>
+    <div class="garages">
+      <article class="gcard" style="--gc:var(--dashound)">
+        <div class="roundels"><span class="roundel">D1</span><span class="roundel">D2</span><span class="roundel">L1</span><span class="roundel">L2</span><span class="roundel">L7</span></div>
+        <h3>Dashound Bus Center</h3>
+        <p class="where">Textile City — a intercidades histórica</p>
+        <p class="meta">4× coach, 4× bus. Duas linhas interurbanas até Sandy Shores e Paleto Bay, mais três circulares urbanas pela Baixa, por Vinewood e por Mirror Park.</p>
+      </article>
+      <article class="gcard" style="--gc:var(--lstransit)">
+        <div class="roundels"><span class="roundel">L3</span><span class="roundel">L4</span><span class="roundel">L5</span><span class="roundel">L6</span><span class="roundel">N1</span></div>
+        <h3>Los Santos Transit</h3>
+        <p class="where">Depósito de Davis — a rede urbana</p>
+        <p class="meta">10× bus. A malha mais densa: sul, leste, Vespucci Blvd, ligação a Davis, e a única linha noturna do sistema.</p>
+      </article>
+      <article class="gcard" style="--gc:var(--lsia)">
+        <div class="roundels"><span class="roundel">A1</span><span class="roundel">A2</span></div>
+        <h3>LSIA Shuttle</h3>
+        <p class="where">Apron do aeroporto — a expresso</p>
+        <p class="meta">4× airbus. Ligação rápida ao centro e uma linha turística até à costa, Vespucci e Pacific Bluffs.</p>
+      </article>
+      <article class="gcard" style="--gc:var(--blaine)">
+        <div class="roundels"><span class="roundel">R1</span><span class="roundel">R2</span><span class="roundel">R3</span></div>
+        <h3>Blaine County Transit</h3>
+        <p class="where">Sandy Shores — a rural</p>
+        <p class="meta">5× bus. Três linhas rurais a ligar Sandy Shores, Grapeseed, Harmony e Paleto Bay pela Route 68 e pela Route 1.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="linhas">
+  <div class="ruled" style="--rule:var(--amber)">
+    <h2>As quinze linhas</h2>
+    <p class="lead measure">O quadro de horários, garagem a garagem.</p>
+
+    <div class="board">
+      <div class="board-group" style="--gc:var(--dashound)">
+        <div class="gtitle"><span class="dot"></span><span>Dashound Bus Center</span></div>
+        <div class="row">
+          <span class="rcode">D1</span>
+          <span class="rname"><strong>Dashound – Sandy Shores</strong><span>LS Fwy → Senora Fwy → Route 68 → Alhambra Dr</span></span>
+          <span class="rtype"><b>Interurbana</b> <span class="rmodel">coach</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">D2</span>
+          <span class="rname"><strong>Dashound – Paleto Bay</strong><span>Del Perro Fwy → Great Ocean Hwy → Paleto Blvd</span></span>
+          <span class="rtype"><b>Interurbana</b> <span class="rmodel">coach</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L1</span>
+          <span class="rname"><strong>Circular Baixa</strong><span>Textile City → Legion Square → Pillbox Hill → Alta → Hawick → Mission Row</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L2</span>
+          <span class="rname"><strong>Vinewood</strong><span>Alta St → Vinewood Blvd → Rockford Hills → Morningwood, ida e volta</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L7</span>
+          <span class="rname"><strong>Mirror Park</strong><span>Sinner St → Capital Blvd → Popular St → Mirror Park Blvd → Vinewood Park Dr</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+      </div>
+
+      <div class="board-group" style="--gc:var(--lstransit)">
+        <div class="gtitle"><span class="dot"></span><span>Los Santos Transit</span></div>
+        <div class="row">
+          <span class="rcode">L3</span>
+          <span class="rname"><strong>Sul</strong><span>Strawberry → Chamberlain Hills → Davis → Rancho, circular</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L4</span>
+          <span class="rname"><strong>Davis – Baixa</strong><span>Davis Ave → Strawberry Ave → Legion Square</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L5</span>
+          <span class="rname"><strong>Este</strong><span>Rancho → La Mesa → El Burro Heights → Cypress Flats → Mirror Park</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">L6</span>
+          <span class="rname"><strong>Vespucci Blvd</strong><span>Davis → Little Seoul → Vespucci Canals → Vespucci Beach → Del Perro</span></span>
+          <span class="rtype"><b>Urbana</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">N1</span>
+          <span class="rname"><strong>Noturna Legion – Vespucci</strong><span>Legion Square ↔ Vespucci Beach, só das 22h às 6h</span></span>
+          <span class="rtype"><b>Noturna</b> <span class="rmodel">bus</span></span>
+        </div>
+      </div>
+
+      <div class="board-group" style="--gc:var(--lsia)">
+        <div class="gtitle"><span class="dot"></span><span>LSIA Shuttle</span></div>
+        <div class="row">
+          <span class="rcode">A1</span>
+          <span class="rname"><strong>Aeroporto Expresso</strong><span>LSIA ↔ Legion Square via La Puerta Fwy</span></span>
+          <span class="rtype"><b>Aeroporto</b> <span class="rmodel">airbus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">A2</span>
+          <span class="rname"><strong>Costa</strong><span>LSIA → La Puerta → Vespucci Beach → Del Perro Pier → Pacific Bluffs</span></span>
+          <span class="rtype"><b>Aeroporto</b> <span class="rmodel">airbus</span></span>
+        </div>
+      </div>
+
+      <div class="board-group" style="--gc:var(--blaine)">
+        <div class="gtitle"><span class="dot"></span><span>Blaine County Transit</span></div>
+        <div class="row">
+          <span class="rcode">R1</span>
+          <span class="rname"><strong>Sandy – Grapeseed – Harmony</strong><span>Circular pela Route 68</span></span>
+          <span class="rtype"><b>Rural</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">R2</span>
+          <span class="rname"><strong>Sandy Shores – Paleto Bay</strong><span>Senora Fwy / Route 1</span></span>
+          <span class="rtype"><b>Rural</b> <span class="rmodel">bus</span></span>
+        </div>
+        <div class="row">
+          <span class="rcode">R3</span>
+          <span class="rname"><strong>Paleto Bay – Grapeseed</strong><span>Route 1, Grapeseed Main St</span></span>
+          <span class="rtype"><b>Rural</b> <span class="rmodel">bus</span></span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px;">Mapa das linhas</h3>
+    <p class="lead measure">Os quatro depósitos e os traçados recolhidos em jogo, sobre o mapa de Los Santos e Blaine County.</p>
+    <div class="legend" id="legend"></div>
+    <div id="map"></div>
+    <p class="map-note" id="map-note">Traçados aproximados, ainda por confirmar e afinar em jogo linha a linha.</p>
+  </div>
+</section>
+
+<section id="motoristas">
+  <div class="ruled" style="--rule:var(--amber-deep)">
+    <h2>Para motoristas</h2>
+    <p class="lead measure">Um turno, passo a passo.</p>
+    <ol class="steps">
+      <li><strong>Vai a uma garagem concessionada</strong><p>Fala com o funcionário no portão e vê os turnos disponíveis do dia.</p></li>
+      <li><strong>Reclama um turno</strong><p>Escolhe uma partida ainda por cobrir. Tens uma janela antes da hora para levantar o autocarro.</p></li>
+      <li><strong>Levanta o autocarro</strong><p>Uma unidade da frota é atribuída a ti — a mesma chapa, o mesmo estado, sem surpresas.</p></li>
+      <li><strong>Conduz a linha</strong><p>As viagens do turno arrancam sozinhas à hora certa. Para junto a cada paragem e abre as portas com E.</p></li>
+      <li><strong>Termina o turno no depósito</strong><p>Entrega o autocarro, recebe o pagamento e, se for preciso, a unidade segue para a oficina.</p></li>
+    </ol>
+
+    <table class="pay">
+      <caption>Pagamento por viagem concluída, por tipo de linha</caption>
+      <thead><tr><th>Tipo</th><th>Tarifa por passageiro</th><th>Motorista</th><th>Bónus pontualidade</th></tr></thead>
+      <tbody>
+        <tr><td>Urbana</td><td class="num">$3</td><td class="num">$180</td><td class="num">+15%</td></tr>
+        <tr><td>Noturna</td><td class="num">$4</td><td class="num">$220</td><td class="num">+15%</td></tr>
+        <tr><td>Aeroporto</td><td class="num">$8</td><td class="num">$200</td><td class="num">+15%</td></tr>
+        <tr><td>Interurbana</td><td class="num">$12</td><td class="num">$450</td><td class="num">+15%</td></tr>
+        <tr><td>Rural</td><td class="num">$5</td><td class="num">$300</td><td class="num">+15%</td></tr>
+      </tbody>
+    </table>
+
+    <p class="measure">A regulação é à moda do TfL: se chegares adiantado a uma paragem, o autocarro fica retido até voltar ao horário, no máximo 90 segundos. Sair antes do fim da paragem perde o bónus de pontualidade da viagem.</p>
+
+    <div class="defs">
+      <div class="d"><h3>Pontuação</h3><p>Cada viagem soma 0 a 100: pontualidade, condução e paragens servidas, menos pontos por ocorrência.</p></div>
+      <div class="d"><h3>Estrelas</h3><p>A pontuação da viagem converte-se em estrelas, que alimentam o teu ranking na garagem.</p></div>
+      <div class="d"><h3>Gorjetas</h3><p>Passageiros contentes deixam até $3 cada — só com boa condução e horário certo.</p></div>
+      <div class="d"><h3>Desafios</h3><p>Sorteado no início da viagem — cumpri-lo paga $150 extra da conta da empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gestores">
+  <div class="ruled" style="--rule:var(--amber-deep)">
+    <h2>Para gestores</h2>
+    <p class="lead measure">A app <strong>Frota</strong> no telemóvel dá gestão completa da garagem: estado da frota, ocorrências e multas, reclamações e finanças da concessão.</p>
+    <div class="grid-2">
+      <div class="point">
+        <h3>Frota</h3>
+        <p>Estado de cada unidade, pedidos de reparação e compra de autocarros novos, sem sair do telemóvel.</p>
+      </div>
+      <div class="point">
+        <h3>Ocorrências e multas</h3>
+        <p>Portas abertas fora de paragem, saídas antecipadas e abandonos ficam registados. O gestor revê e pode multar — desconta no turno seguinte do motorista.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;">Reclamações de passageiros</h3>
+    <p class="lead measure">Quando a condução é má, os passageiros NPC ligam para a empresa. Uma amostra das últimas queixas:</p>
+    <div class="quotes">
+      <blockquote>
+        <span class="q">&ldquo;</span>
+        <p>Bateu em dois carros e riu-se. Quero o dinheiro do bilhete de volta.</p>
+        <cite>— um passageiro</cite>
+      </blockquote>
+      <blockquote>
+        <span class="q">&ldquo;</span>
+        <p>A minha avó conduz melhor, e está morta há dez anos.</p>
+        <cite>— um passageiro</cite>
+      </blockquote>
+      <blockquote>
+        <span class="q">&ldquo;</span>
+        <p>Se eu quisesse adrenalina ia ao parque de diversões, não apanhava a linha da Câmara.</p>
+        <cite>— um passageiro</cite>
+      </blockquote>
+      <blockquote>
+        <span class="q">&ldquo;</span>
+        <p>Já andei em autocarros piores... não, não andei.</p>
+        <cite>— um passageiro</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="camara">
+  <div class="ruled" style="--rule:var(--amber)">
+    <h2>Para a Câmara</h2>
+    <p class="lead measure">Cada garagem é uma concessão à parte, atribuída no balcão da Câmara a uma empresa (Governo, grau Conservador ou acima). A empresa passa a receber tarifas e subsídio por viagem cumprida a horas, e paga os motoristas do próprio bolso. Sem concessionária, a Câmara opera na mesma — sem lucro, sem acumular nada — para o serviço nunca parar.</p>
+  </div>
+</section>
+
+<section id="estado">
+  <div class="ruled" style="--rule:var(--amber-deep)">
+    <h2>Estado do projeto</h2>
+    <p class="lead measure">O sistema está em fase de desenho de linhas — os traçados já foram recolhidos por um scanner em jogo e estão a ser afinados.</p>
+    <ul class="status-list">
+      <li><strong>Feito:</strong> garagens, frota, horários, turnos, gamificação e ocorrências, app Frota, primeira recolha de traçados das quinze linhas.</li>
+      <li><strong>Em curso:</strong> confirmação em jogo de cada traçado e das coordenadas dos depósitos de Los Santos Transit e Blaine County.</li>
+      <li><strong>Por fazer:</strong> índices de portas por modelo, MLOs de depósitos, sistema de chaves, bilhetes e passes.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">O Padrinho Roleplay, opadrinhoroleplay.pt</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// ---- destination blind rotator ----
+(function(){
+  var lines = [
+    'D1  Dashound – Sandy Shores', 'D2  Dashound – Paleto Bay',
+    'L1  Circular Baixa', 'L2  Vinewood', 'L7  Mirror Park',
+    'L3  Sul', 'L4  Davis – Baixa', 'L5  Este', 'L6  Vespucci Blvd', 'N1  Noturna Legion – Vespucci',
+    'A1  Aeroporto Expresso', 'A2  Costa',
+    'R1  Sandy – Grapeseed – Harmony', 'R2  Sandy Shores – Paleto Bay', 'R3  Paleto Bay – Grapeseed'
+  ];
+  var el = document.getElementById('blind-rotator');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !el) return;
+  var i = 0;
+  setInterval(function(){
+    i = (i + 1) % lines.length;
+    el.textContent = lines[i];
+  }, 4000);
+})();
+
+// ---- map ----
+(function(){
+  var W = 8192, H = 8192;
+  // world -> pixel on the 8192 map
+  function toPixel(x, y){
+    var px = 4096 + (x - 200) * 0.6287;
+    var py = 4096 - (y - 2200) * 0.6287;
+    return [px, py];
+  }
+  // Tiles are a 32x32 grid of 256px tiles at z5, so the full 8192px map is 256
+  // units at z0. Scaling the transformation by 1/32 lets us keep working in
+  // image pixels while staying aligned to the tile grid. y is left positive-down
+  // to match toPixel, so latlng() passes py through unflipped.
+  var CRS = L.extend({}, L.CRS.Simple, {
+    transformation: new L.Transformation(1/32, 0, 1/32, 0)
+  });
+  var map = L.map('map', { crs: CRS, minZoom: 0, maxZoom: 5, zoomSnap: 0.25 });
+  var bounds = [[0,0],[H,W]];
+  // Tiles live at github.com/VIRUXE/gtav-map-tiles, served via GitHub Pages.
+  L.tileLayer('https://viruxe.github.io/gtav-map-tiles/atlas/{z}/{x}-{y}.webp', {
+    minZoom: 0, maxZoom: 5, noWrap: true, bounds: bounds
+  }).addTo(map);
+  map.fitBounds(bounds);
+
+  var garages = [
+    { key:'dashound', label:'Dashound Bus Center', color:'#f59e0b', x:462, y:-632 },
+    { key:'lstransit', label:'Los Santos Transit (Davis)', color:'#38bdf8', x:430, y:-1650 },
+    { key:'lsia', label:'LSIA Shuttle', color:'#34d399', x:-1034, y:-2734 },
+    { key:'blaine', label:'Blaine County Transit (Sandy Shores)', color:'#f87171', x:1737, y:3290 }
+  ];
+
+  function latlng(x, y){
+    var p = toPixel(x, y);
+    return [p[1], p[0]]; // CRS above is y-down, so py maps straight to lat
+  }
+
+  var legend = document.getElementById('legend');
+  var lineLayers = {}; // garage -> [layer,...]
+
+  garages.forEach(function(g){
+    L.circleMarker(latlng(g.x, g.y), {
+      radius: 8, color: g.color, weight: 2, fillColor: g.color, fillOpacity: 0.85
+    }).addTo(map).bindPopup('<strong>' + g.label + '</strong>');
+    lineLayers[g.key] = [];
+  });
+
+  function drawLines(data){
+    var note = document.getElementById('map-note');
+    var any = false;
+    garages.forEach(function(g){
+      var lines = data[g.key];
+      if (!lines) return;
+      Object.keys(lines).forEach(function(code){
+        var pts = lines[code];
+        if (!pts || pts.length < 2) return;
+        any = true;
+        var latlngs = pts.map(function(p){ return latlng(p.x, p.y); });
+        var poly = L.polyline(latlngs, { color: g.color, weight: 3, opacity: 0.85 })
+          .addTo(map)
+          .bindPopup('<strong>' + code + '</strong>');
+        lineLayers[g.key].push(poly);
+      });
+    });
+    if (any && note) {
+      note.textContent = 'Traçados recolhidos em jogo por um scanner automático — aproximados, ainda por confirmar linha a linha.';
+    }
+  }
+
+  function buildLegend(hasLines){
+    garages.forEach(function(g){
+      var lbl = document.createElement('label');
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = true;
+      if (hasLines) {
+        input.addEventListener('change', function(){
+          lineLayers[g.key].forEach(function(layer){
+            if (input.checked) { map.addLayer(layer); } else { map.removeLayer(layer); }
+          });
+        });
+      } else {
+        input.disabled = true;
+      }
+      var sw = document.createElement('span');
+      sw.className = 'sw';
+      sw.style.background = g.color;
+      lbl.appendChild(input);
+      lbl.appendChild(document.createTextNode(' '));
+      lbl.appendChild(sw);
+      lbl.appendChild(document.createTextNode(' ' + g.label));
+      legend.appendChild(lbl);
+    });
+  }
+
+  fetch('snapped.json').then(function(r){ if (!r.ok) throw new Error('no data'); return r.json(); })
+    .then(function(data){
+      drawLines(data);
+      buildLegend(true);
+    })
+    .catch(function(){
+      buildLegend(false);
+    });
+})();
+</script>
+</body>
+</html>
